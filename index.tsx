@@ -90,3 +90,28 @@ if (container) {
   );
 }
 
+// Captura o prompt de instalação nativo antes da montagem dos componentes
+window.addEventListener('beforeinstallprompt', (e: Event) => {
+  e.preventDefault();
+  (window as any).__deferredInstallPrompt = e;
+  window.dispatchEvent(new Event('pwa-prompt-ready'));
+});
+
+window.addEventListener('appinstalled', () => {
+  (window as any).__deferredInstallPrompt = null;
+  window.dispatchEvent(new Event('pwa-prompt-ready'));
+});
+
+// Registra o Service Worker oficial (permite instalação PWA sem o ícone do Chrome)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker
+      .register('/sw.js', { scope: '/' })
+      .then((reg) => {
+        reg.update().catch(() => {});
+      })
+      .catch((err) => {
+        console.warn('Service Worker não pôde ser registrado:', err);
+      });
+  });
+}
