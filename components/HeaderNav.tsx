@@ -1,6 +1,7 @@
 import React from 'react';
 import { UserProfile, isMasterAdminEmail, ChurchInfo } from '../types';
 import { ShieldCheck, Sun, Moon, Share2, Laptop, User, Star, Lock, LogOut, Building2, Crown, Calendar } from 'lucide-react';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface HeaderNavProps {
   user: UserProfile;
@@ -116,6 +117,9 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
           >
             {darkMode ? <Sun size={16} className="sm:w-[18px] sm:h-[18px]" /> : <Moon size={16} className="sm:w-[18px] sm:h-[18px]" />}
           </button>
+
+          {/* BOTÃO INSTALAR APP (PWA) */}
+          <PWAInstallButton variant="compact" />
 
           {/* BOTÃO COMPARTILHAR APP */}
           <button

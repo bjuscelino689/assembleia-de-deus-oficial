@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X, Share2, Copy, Check, MessageCircle, Smartphone, Globe, QrCode } from 'lucide-react';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface ShareModalProps {
   isOpen: boolean;
@@ -121,15 +122,29 @@ export const ShareModal: React.FC<ShareModalProps> = ({
           />
         </div>
 
+        {/* Botão de Instalação Direta com o Novo Ícone */}
+        <PWAInstallButton variant="full" />
+
         {/* Guia de Instalação no Celular */}
-        <div className="bg-slate-900 text-white p-4.5 rounded-2xl space-y-3">
-          <div className="flex items-center gap-2">
-            <Smartphone size={18} className="text-app-yellow" />
-            <h4 className="font-black text-xs uppercase text-app-yellow">Como instalar no Celular:</h4>
+        <div className="bg-slate-900 text-white p-4 rounded-2xl space-y-3">
+          <div className="flex items-center gap-3">
+            <img
+              src="/pwa-192x192.png"
+              alt="Ícone AD Nacional"
+              referrerPolicy="no-referrer"
+              className="w-11 h-11 rounded-xl border border-white/20 shadow-md shrink-0"
+            />
+            <div>
+              <div className="flex items-center gap-1.5">
+                <Smartphone size={15} className="text-app-yellow" />
+                <h4 className="font-black text-xs uppercase text-app-yellow">Como instalar no Celular:</h4>
+              </div>
+              <p className="text-[10px] text-slate-300">Novo ícone oficial: estrela roxa e igreja.</p>
+            </div>
           </div>
           <ul className="text-[11px] font-medium text-slate-300 space-y-2 list-disc list-inside leading-relaxed">
-            <li><strong>Android (Chrome):</strong> Abra o link, clique nos 3 pontinhos do navegador e escolha <em>"Adicionar à tela inicial"</em>.</li>
-            <li><strong>iPhone (Safari):</strong> Abra o link no Safari, clique no botão <em>Compartilhar</em> (quadrado com seta) e escolha <em>"Adicionar à Tela de Início"</em>.</li>
+            <li><strong>Android (Chrome):</strong> Remova o atalho antigo se existir, toque nos 3 pontinhos e escolha <em>"Instalar aplicativo"</em>.</li>
+            <li><strong>iPhone (Safari):</strong> Abra o link no Safari, toque em <em>Compartilhar</em> (quadrado com seta) e escolha <em>"Adicionar à Tela de Início"</em>.</li>
           </ul>
         </div>
       </div>
